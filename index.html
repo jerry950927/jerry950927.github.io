@@ -1,0 +1,861 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jerry Huang｜Blog & Portfolio</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: Arial, "Microsoft JhengHei", sans-serif;
+            background: #f5f5f5;
+            color: #222;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        .hero {
+            background: linear-gradient(135deg, #111827, #1f2937, #374151);
+            color: white;
+            padding: 70px 20px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1100px;
+            margin: auto;
+        }
+
+        .tagline {
+            display: inline-block;
+            padding: 8px 16px;
+            border: 1px solid rgba(255,255,255,0.25);
+            border-radius: 999px;
+            background: rgba(255,255,255,0.12);
+            margin-bottom: 22px;
+            font-size: 14px;
+        }
+
+        .hero h1 {
+            font-size: 52px;
+            line-height: 1.15;
+            margin-bottom: 20px;
+        }
+
+        .hero p {
+            max-width: 720px;
+            color: #e5e7eb;
+            line-height: 1.8;
+            font-size: 18px;
+            margin-bottom: 30px;
+        }
+
+        .btn {
+            border: none;
+            border-radius: 14px;
+            padding: 12px 18px;
+            cursor: pointer;
+            font-size: 15px;
+            transition: 0.2s;
+        }
+
+        .btn-dark {
+            background: #111827;
+            color: white;
+        }
+
+        .btn-dark:hover {
+            background: #000;
+        }
+
+        .btn-light {
+            background: white;
+            color: #111827;
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 1px solid rgba(255,255,255,0.35);
+            color: white;
+        }
+
+        .btn-outline:hover {
+            background: rgba(255,255,255,0.12);
+        }
+
+        main {
+            padding: 36px 20px 70px;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+            margin-bottom: 46px;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 24px;
+            border-radius: 24px;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.06);
+        }
+
+        .stat-number {
+            font-size: 34px;
+            font-weight: bold;
+        }
+
+        .stat-label {
+            color: #6b7280;
+            margin-top: 6px;
+            font-size: 14px;
+        }
+
+        .section-title {
+            margin-bottom: 20px;
+            font-size: 30px;
+        }
+
+        .featured-grid,
+        .works-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 22px;
+        }
+
+        .work-card {
+            background: white;
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.06);
+            transition: 0.2s;
+        }
+
+        .work-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.12);
+        }
+
+        .work-image {
+            width: 100%;
+            height: 190px;
+            object-fit: cover;
+            background: #ddd;
+        }
+
+        .work-content {
+            padding: 20px;
+        }
+
+        .badge-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 12px;
+        }
+
+        .badge {
+            background: #f3f4f6;
+            color: #4b5563;
+            padding: 5px 10px;
+            border-radius: 999px;
+            font-size: 12px;
+        }
+
+        .featured-badge {
+            background: #fef3c7;
+            color: #92400e;
+        }
+
+        .work-title {
+            font-size: 20px;
+            margin-bottom: 8px;
+        }
+
+        .work-date {
+            color: #6b7280;
+            font-size: 13px;
+            margin-bottom: 10px;
+        }
+
+        .work-desc {
+            color: #4b5563;
+            line-height: 1.6;
+            font-size: 14px;
+            min-height: 66px;
+        }
+
+        .card-actions {
+            border-top: 1px solid #eee;
+            margin-top: 18px;
+            padding-top: 14px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .small-btn {
+            border: none;
+            border-radius: 10px;
+            padding: 8px 10px;
+            cursor: pointer;
+            background: #f3f4f6;
+        }
+
+        .small-btn:hover {
+            background: #e5e7eb;
+        }
+
+        .delete-btn:hover {
+            background: #fee2e2;
+            color: #dc2626;
+        }
+
+        .star-active {
+            background: #facc15;
+            color: white;
+        }
+
+        .toolbar {
+            display: grid;
+            grid-template-columns: 1fr auto;
+            gap: 14px;
+            margin: 20px 0 24px;
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 14px 16px;
+            border-radius: 16px;
+            border: 1px solid #ddd;
+            font-size: 15px;
+            outline: none;
+        }
+
+        .category-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .category-btn {
+            background: white;
+            border: none;
+            padding: 12px 14px;
+            border-radius: 14px;
+            cursor: pointer;
+            color: #4b5563;
+        }
+
+        .category-btn.active {
+            background: #111827;
+            color: white;
+        }
+
+        .top-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 16px;
+            margin-top: 54px;
+        }
+
+        .modal-bg {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.55);
+            z-index: 99;
+            padding: 20px;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal {
+            background: white;
+            width: 100%;
+            max-width: 660px;
+            max-height: 90vh;
+            overflow-y: auto;
+            border-radius: 24px;
+            padding: 26px;
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 18px;
+        }
+
+        .close-btn {
+            border: none;
+            background: #f3f4f6;
+            border-radius: 50%;
+            width: 36px;
+            height: 36px;
+            cursor: pointer;
+            font-size: 18px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 14px;
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        input,
+        select,
+        textarea {
+            width: 100%;
+            margin-top: 7px;
+            padding: 13px 14px;
+            border: 1px solid #ddd;
+            border-radius: 14px;
+            font-size: 15px;
+            font-family: inherit;
+        }
+
+        textarea {
+            min-height: 110px;
+            resize: vertical;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 14px;
+        }
+
+        .checkbox-label {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: #f9fafb;
+            padding: 14px;
+            border-radius: 14px;
+        }
+
+        .checkbox-label input {
+            width: auto;
+            margin: 0;
+        }
+
+        .form-actions {
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+            margin-top: 12px;
+        }
+
+        .empty-message {
+            background: white;
+            padding: 36px;
+            border-radius: 22px;
+            text-align: center;
+            color: #6b7280;
+        }
+
+        footer {
+            text-align: center;
+            padding: 30px 20px;
+            color: #6b7280;
+        }
+
+        @media (max-width: 900px) {
+            .hero h1 {
+                font-size: 40px;
+            }
+
+            .stats,
+            .featured-grid,
+            .works-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .toolbar {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 640px) {
+            .hero h1 {
+                font-size: 32px;
+            }
+
+            .stats,
+            .featured-grid,
+            .works-grid,
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+
+            .top-row {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header class="hero">
+        <div class="container">
+            <div class="tagline">Jerry Huang / Blog & Portfolio</div>
+            <h1>我的創作、學習紀錄與作品集</h1>
+            <p>
+                這裡可以放我的程式作品、簡報、影音企劃、研究紀錄與文章。
+                每個作品都能新增、編輯、分類、搜尋，也能設定成精選作品。
+            </p>
+            <button class="btn btn-light" onclick="openCreateForm()">＋ 新增作品</button>
+            <a href="#works" class="btn btn-outline">查看作品集</a>
+        </div>
+    </header>
+
+    <main>
+        <div class="container">
+            <section class="stats">
+                <div class="stat-card">
+                    <div class="stat-number" id="totalWorks">0</div>
+                    <div class="stat-label">總作品數</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="totalCategories">0</div>
+                    <div class="stat-label">作品分類</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="totalFeatured">0</div>
+                    <div class="stat-label">精選作品</div>
+                </div>
+            </section>
+
+            <section id="featuredSection">
+                <h2 class="section-title">⭐ 精選作品</h2>
+                <div class="featured-grid" id="featuredGrid"></div>
+            </section>
+
+            <section id="works">
+                <div class="top-row">
+                    <div>
+                        <p style="color:#6b7280; margin-bottom:8px;">Portfolio Collection</p>
+                        <h2 class="section-title" style="margin-bottom:0;">作品集管理</h2>
+                    </div>
+                    <button class="btn btn-dark" onclick="openCreateForm()">＋ 新增作品</button>
+                </div>
+
+                <div class="toolbar">
+                    <input
+                        type="text"
+                        id="searchInput"
+                        class="search-input"
+                        placeholder="搜尋作品名稱、類型、描述..."
+                        oninput="renderWorks()"
+                    >
+                    <div class="category-buttons" id="categoryButtons"></div>
+                </div>
+
+                <div class="works-grid" id="worksGrid"></div>
+                <div class="empty-message" id="emptyMessage" style="display:none;">找不到符合條件的作品，換個分類或關鍵字試試看。</div>
+            </section>
+        </div>
+    </main>
+
+    <footer>
+        © 2026 Jerry Huang. Blog & Portfolio Website.
+    </footer>
+
+    <div class="modal-bg" id="modalBg">
+        <div class="modal">
+            <div class="modal-header">
+                <h2 id="modalTitle">新增作品</h2>
+                <button class="close-btn" onclick="closeForm()">×</button>
+            </div>
+
+            <form onsubmit="saveWork(event)">
+                <input type="hidden" id="editingId">
+
+                <label>
+                    作品名稱 *
+                    <input type="text" id="titleInput" placeholder="例如：個人網站設計、Podcast企劃、簡報作品..." required>
+                </label>
+
+                <div class="form-row">
+                    <label>
+                        分類
+                        <select id="categoryInput">
+                            <option>程式作品</option>
+                            <option>影音作品</option>
+                            <option>簡報作品</option>
+                            <option>文字作品</option>
+                            <option>研究作品</option>
+                            <option>其他</option>
+                        </select>
+                    </label>
+
+                    <label>
+                        作品類型
+                        <input type="text" id="typeInput" placeholder="HTML / PPT / Video / Research">
+                    </label>
+                </div>
+
+                <div class="form-row">
+                    <label>
+                        日期
+                        <input type="date" id="dateInput">
+                    </label>
+
+                    <label>
+                        作品連結
+                        <input type="url" id="linkInput" placeholder="https://...">
+                    </label>
+                </div>
+
+                <label>
+                    封面圖片網址
+                    <input type="url" id="imageInput" placeholder="可以貼圖片網址；沒填會自動使用預設圖">
+                </label>
+
+                <label>
+                    作品介紹
+                    <textarea id="descriptionInput" placeholder="簡單介紹這個作品的內容、特色、使用工具或學到什麼..."></textarea>
+                </label>
+
+                <label class="checkbox-label">
+                    <input type="checkbox" id="featuredInput">
+                    設為精選作品
+                </label>
+
+                <div class="form-actions">
+                    <button type="button" class="btn" onclick="closeForm()">取消</button>
+                    <button type="submit" class="btn btn-dark">儲存</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        var categories = ["全部", "程式作品", "影音作品", "簡報作品", "文字作品", "研究作品", "其他"];
+        var selectedCategory = "全部";
+        var fallbackImage = "https://images.unsplash.com/photo-1499750310107-5fef28a66643?q=80&w=1200&auto=format&fit=crop";
+
+        var defaultWorks = [
+            {
+                id: "default-gene-therapy",
+                title: "基因治療產業分析簡報",
+                category: "簡報作品",
+                type: "PPT / Research",
+                date: "2026-03-20",
+                link: "",
+                image: "https://images.unsplash.com/photo-1581093588401-fbb62a02f120?q=80&w=1200&auto=format&fit=crop",
+                description: "整理基因治療的技術、產業趨勢、市場成長與倫理議題，並製作成課堂簡報。",
+                featured: true
+            },
+            {
+                id: "default-podcast-plan",
+                title: "Podcast 製作企劃",
+                category: "影音作品",
+                type: "Audio / Planning",
+                date: "2026-04-19",
+                link: "",
+                image: "https://images.unsplash.com/photo-1590602847861-f357a9332bbc?q=80&w=1200&auto=format&fit=crop",
+                description: "設計一檔介紹 Podcast 製作技巧的廣播節目，包含十集主題、開頭與結尾講稿。",
+                featured: true
+            },
+            {
+                id: "default-html-layout",
+                title: "HTML 基礎版型練習",
+                category: "程式作品",
+                type: "HTML / CSS",
+                date: "2026-04-01",
+                link: "",
+                image: "https://images.unsplash.com/photo-1515879218367-8466d910aaa4?q=80&w=1200&auto=format&fit=crop",
+                description: "使用 table、tr、td、center 等基礎標籤完成網頁排版，練習公告區、按鈕與圖片版型。",
+                featured: false
+            }
+        ];
+
+        var works = loadWorks();
+
+        function loadWorks() {
+            var saved = localStorage.getItem("my-html-portfolio-works");
+            if (saved) {
+                return JSON.parse(saved);
+            }
+            return defaultWorks;
+        }
+
+        function saveToStorage() {
+            localStorage.setItem("my-html-portfolio-works", JSON.stringify(works));
+        }
+
+        function makeId() {
+            return "work-" + Date.now() + "-" + Math.random().toString(16).slice(2);
+        }
+
+        function today() {
+            return new Date().toISOString().slice(0, 10);
+        }
+
+        function renderCategoryButtons() {
+            var box = document.getElementById("categoryButtons");
+            box.innerHTML = "";
+
+            for (var i = 0; i < categories.length; i++) {
+                var category = categories[i];
+                var button = document.createElement("button");
+                button.className = "category-btn" + (selectedCategory === category ? " active" : "");
+                button.innerText = category;
+                button.onclick = function () {
+                    selectedCategory = this.innerText;
+                    renderWorks();
+                };
+                box.appendChild(button);
+            }
+        }
+
+        function getFilteredWorks() {
+            var keyword = document.getElementById("searchInput").value.toLowerCase().trim();
+
+            var result = works.filter(function (work) {
+                var matchCategory = selectedCategory === "全部" || work.category === selectedCategory;
+                var text = (work.title + " " + work.category + " " + work.type + " " + work.description).toLowerCase();
+                var matchSearch = keyword === "" || text.indexOf(keyword) !== -1;
+                return matchCategory && matchSearch;
+            });
+
+            result.sort(function (a, b) {
+                if (a.featured !== b.featured) {
+                    return b.featured - a.featured;
+                }
+                return new Date(b.date) - new Date(a.date);
+            });
+
+            return result;
+        }
+
+        function renderStats() {
+            var categorySet = {};
+            var featuredCount = 0;
+
+            for (var i = 0; i < works.length; i++) {
+                categorySet[works[i].category] = true;
+                if (works[i].featured) featuredCount++;
+            }
+
+            document.getElementById("totalWorks").innerText = works.length;
+            document.getElementById("totalCategories").innerText = Object.keys(categorySet).length;
+            document.getElementById("totalFeatured").innerText = featuredCount;
+        }
+
+        function renderFeatured() {
+            var grid = document.getElementById("featuredGrid");
+            var section = document.getElementById("featuredSection");
+            grid.innerHTML = "";
+
+            var featured = works.filter(function (work) {
+                return work.featured;
+            }).slice(0, 3);
+
+            if (featured.length === 0) {
+                section.style.display = "none";
+                return;
+            }
+
+            section.style.display = "block";
+
+            for (var i = 0; i < featured.length; i++) {
+                grid.appendChild(createWorkCard(featured[i], true));
+            }
+        }
+
+        function renderWorks() {
+            renderCategoryButtons();
+            renderStats();
+            renderFeatured();
+
+            var grid = document.getElementById("worksGrid");
+            var emptyMessage = document.getElementById("emptyMessage");
+            var filteredWorks = getFilteredWorks();
+
+            grid.innerHTML = "";
+
+            if (filteredWorks.length === 0) {
+                emptyMessage.style.display = "block";
+            } else {
+                emptyMessage.style.display = "none";
+            }
+
+            for (var i = 0; i < filteredWorks.length; i++) {
+                grid.appendChild(createWorkCard(filteredWorks[i], false));
+            }
+        }
+
+        function createWorkCard(work, featuredOnly) {
+            var card = document.createElement("div");
+            card.className = "work-card";
+
+            var linkHtml = work.link
+                ? '<a href="' + escapeHtml(work.link) + '" target="_blank">查看作品</a>'
+                : '<span style="color:#9ca3af;">尚未加入連結</span>';
+
+            var actionsHtml = featuredOnly
+                ? ""
+                : '<div>' +
+                    '<button class="small-btn ' + (work.featured ? "star-active" : "") + '" onclick="toggleFeatured(\'' + work.id + '\')">★</button> ' +
+                    '<button class="small-btn" onclick="openEditForm(\'' + work.id + '\')">編輯</button> ' +
+                    '<button class="small-btn delete-btn" onclick="deleteWork(\'' + work.id + '\')">刪除</button>' +
+                  '</div>';
+
+            card.innerHTML =
+                '<img class="work-image" src="' + escapeHtml(work.image || fallbackImage) + '" alt="' + escapeHtml(work.title) + '">' +
+                '<div class="work-content">' +
+                    '<div class="badge-row">' +
+                        (work.featured ? '<span class="badge featured-badge">⭐ 精選</span>' : '') +
+                        '<span class="badge">' + escapeHtml(work.category) + '</span>' +
+                        (work.type ? '<span class="badge">' + escapeHtml(work.type) + '</span>' : '') +
+                    '</div>' +
+                    '<h3 class="work-title">' + escapeHtml(work.title) + '</h3>' +
+                    '<div class="work-date">' + escapeHtml(work.date) + '</div>' +
+                    '<p class="work-desc">' + escapeHtml(work.description) + '</p>' +
+                    '<div class="card-actions">' +
+                        linkHtml +
+                        actionsHtml +
+                    '</div>' +
+                '</div>';
+
+            return card;
+        }
+
+        function openCreateForm() {
+            document.getElementById("modalTitle").innerText = "新增作品";
+            document.getElementById("editingId").value = "";
+            document.getElementById("titleInput").value = "";
+            document.getElementById("categoryInput").value = "程式作品";
+            document.getElementById("typeInput").value = "";
+            document.getElementById("dateInput").value = today();
+            document.getElementById("linkInput").value = "";
+            document.getElementById("imageInput").value = "";
+            document.getElementById("descriptionInput").value = "";
+            document.getElementById("featuredInput").checked = false;
+            document.getElementById("modalBg").style.display = "flex";
+        }
+
+        function openEditForm(id) {
+            var work = works.find(function (item) {
+                return item.id === id;
+            });
+
+            if (!work) return;
+
+            document.getElementById("modalTitle").innerText = "編輯作品";
+            document.getElementById("editingId").value = work.id;
+            document.getElementById("titleInput").value = work.title;
+            document.getElementById("categoryInput").value = work.category;
+            document.getElementById("typeInput").value = work.type;
+            document.getElementById("dateInput").value = work.date;
+            document.getElementById("linkInput").value = work.link;
+            document.getElementById("imageInput").value = work.image;
+            document.getElementById("descriptionInput").value = work.description;
+            document.getElementById("featuredInput").checked = work.featured;
+            document.getElementById("modalBg").style.display = "flex";
+        }
+
+        function closeForm() {
+            document.getElementById("modalBg").style.display = "none";
+        }
+
+        function saveWork(event) {
+            event.preventDefault();
+
+            var id = document.getElementById("editingId").value;
+            var title = document.getElementById("titleInput").value.trim();
+
+            if (title === "") {
+                alert("請輸入作品名稱");
+                return;
+            }
+
+            var workData = {
+                id: id || makeId(),
+                title: title,
+                category: document.getElementById("categoryInput").value,
+                type: document.getElementById("typeInput").value,
+                date: document.getElementById("dateInput").value || today(),
+                link: document.getElementById("linkInput").value,
+                image: document.getElementById("imageInput").value || fallbackImage,
+                description: document.getElementById("descriptionInput").value,
+                featured: document.getElementById("featuredInput").checked
+            };
+
+            if (id) {
+                for (var i = 0; i < works.length; i++) {
+                    if (works[i].id === id) {
+                        works[i] = workData;
+                        break;
+                    }
+                }
+            } else {
+                works.unshift(workData);
+            }
+
+            saveToStorage();
+            closeForm();
+            renderWorks();
+        }
+
+        function deleteWork(id) {
+            if (!confirm("確定要刪除這個作品嗎？")) return;
+
+            works = works.filter(function (work) {
+                return work.id !== id;
+            });
+
+            saveToStorage();
+            renderWorks();
+        }
+
+        function toggleFeatured(id) {
+            for (var i = 0; i < works.length; i++) {
+                if (works[i].id === id) {
+                    works[i].featured = !works[i].featured;
+                    break;
+                }
+            }
+
+            saveToStorage();
+            renderWorks();
+        }
+
+        function escapeHtml(text) {
+            return String(text || "")
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;")
+                .replace(/'/g, "&#039;");
+        }
+
+        function runTests() {
+            console.assert(makeId().indexOf("work-") === 0, "makeId 應該產生 work- 開頭的 id");
+            console.assert(categories.indexOf("程式作品") !== -1, "分類應該包含程式作品");
+            console.assert(defaultWorks.length >= 3, "預設作品至少應該有三個");
+            console.assert(escapeHtml("<test>") === "&lt;test&gt;", "escapeHtml 應該能處理 HTML 標籤");
+        }
+
+        runTests();
+        renderWorks();
+    </script>
+</body>
+</html>
