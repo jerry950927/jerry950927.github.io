@@ -1209,55 +1209,6 @@
                 var matchSearch = keyword === "" || text.indexOf(keyword) !== -1;
                 return matchCategory && matchSearch;
             });
-                        result.sort(function (a, b) {
-                if (a.featured !== b.featured) return b.featured - a.featured;
-                return new Date(b.date) - new Date(a.date);
-            });
-
-            return result;
-        }
-
-        function renderStats() {
-            var categorySet = {};
-            var featuredCount = 0;
-
-            for (var i = 0; i < works.length; i++) {
-                categorySet[works[i].category] = true;
-                if (works[i].featured) featuredCount++;
-            }
-
-            document.getElementById("totalWorks").innerText = works.length;
-            document.getElementById("totalCategories").innerText = Object.keys(categorySet).length;
-            document.getElementById("totalFeatured").innerText = featuredCount;
-        }
-
-        function renderFeatured() {
-            var grid = document.getElementById("featuredGrid");
-            grid.innerHTML = "";
-
-            var featured = works.filter(function (work) {
-                return work.featured;
-            }).slice(0, 3);
-
-            for (var i = 0; i < featured.length; i++) {
-                grid.appendChild(createWorkCard(featured[i], true));
-            }
-        }
-
-        function renderWorks() {
-            renderCategoryButtons();
-            renderStats();
-            renderFeatured();
-
-            var grid = document.getElementById("worksGrid");
-            var emptyMessage = document.getElementById("emptyMessage");
-            var filteredWorks = getFilteredWorks();
-
-            grid.innerHTML = "";
-            emptyMessage.style.display = filteredWorks.length === 0 ? "block" : "none";
-
-            for (var i = 0; i < filteredWorks.length; i++) {
-                grid.appendChild(createWorkCard(filteredWorks[i], false));
             }
         }
 
@@ -1328,16 +1279,16 @@
 
             document.getElementById("modalTitle").innerText = t("modalEdit");
             document.getElementById("editingId").value = work.id;
-            document.getElementById("titleInput").value = work.title;
-            document.getElementById("titleEnInput").value = work.titleEn || work.title;
-            document.getElementById("categoryInput").value = work.category;
-            document.getElementById("typeInput").value = work.type;
-            document.getElementById("dateInput").value = work.date;
-            document.getElementById("linkInput").value = work.link;
-            document.getElementById("imageInput").value = work.image;
-            document.getElementById("descriptionInput").value = work.description;
-            document.getElementById("descriptionEnInput").value = work.descriptionEn || work.description;
-            document.getElementById("featuredInput").checked = work.featured;
+            document.getElementById("titleInput").value = work.title || "";
+            document.getElementById("titleEnInput").value = work.titleEn || work.title || "";
+            document.getElementById("categoryInput").value = work.category || "程式作品";
+            document.getElementById("typeInput").value = work.type || "";
+            document.getElementById("dateInput").value = work.date || today();
+            document.getElementById("linkInput").value = work.link || "";
+            document.getElementById("imageInput").value = work.image || "";
+            document.getElementById("descriptionInput").value = work.description || "";
+            document.getElementById("descriptionEnInput").value = work.descriptionEn || work.description || "";
+            document.getElementById("featuredInput").checked = !!work.featured;
             document.getElementById("modalBg").style.display = "flex";
         }
 
@@ -1430,5 +1381,3 @@
     </script>
 </body>
 </html>
-
-        
